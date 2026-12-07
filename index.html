@@ -67,7 +67,22 @@ h3 { font-size:1.15rem; }
 a { font-weight:550; }
 @media(max-width:760px) { main { padding-top:1rem; } .interface { grid-template-columns:minmax(0,1fr); } .navigation { border-radius:1rem 1rem 0 0; border-right:0; border-bottom:1px solid var(--line); } }
 @media(forced-colors:active) { .hero { border-bottom:1px solid CanvasText; } }
-.new-tab { font-size:.85em; font-weight:400; }
+/* Scholarly article comparison and anatomy */
+#external-link-notice { font-size:.9rem; color:#454d48; margin-top:.45rem; }
+.comparison { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin:1rem 0; }
+.compare-card { min-width:0; padding:1rem; border:1px solid #a9c5b4; border-radius:.65rem; background:var(--light); overflow-wrap:anywhere; }
+.compare-card h4, .note h4 { margin:0 0 .5rem; font-size:1.08rem; line-height:1.4; color:var(--dark); }
+.not-qualifies { background:#fcf1f1; border-color:#c99494; }
+.not-qualifies h4, .not-qualifies strong { color:#9b2929; }
+.compare-card ul { margin-bottom:0; }
+.comparison-detail { font-size:.95rem; color:#454545; font-style:italic; }
+.anatomy { table-layout:fixed; margin:1rem 0; overflow-wrap:anywhere; }
+.anatomy th,.anatomy td { vertical-align:top; padding:.7rem; }
+.anatomy thead th { background:var(--dark); color:white; }
+.anatomy th:first-child { width:35%; }
+.anatomy tbody th { background:#f0f5f1; color:var(--dark); }
+@media(max-width:1000px) { .comparison { grid-template-columns:minmax(0,1fr); } }
+@media(max-width:420px) { .anatomy th,.anatomy td { padding:.4rem; } }
 </style>
 </head>
 <body>
@@ -79,7 +94,7 @@ a { font-weight:550; }
 </div>
 <div class="guide">
 <p class="instructions">How to Use This Resource</p>
-<p>Select a topic from the navigation menu to explore available resources, instructions, and helpful links. You can switch between topics at any time.</p>
+<p>Select a topic from the navigation menu to explore available resources, instructions, and helpful links. You can switch between topics at any time. External resource links open in a new browser tab.</p>
 </div>
 </header>
 <div class="interface">
@@ -104,19 +119,15 @@ a { font-weight:550; }
 <p>For more information on APA formatting, explore the resources below.</p>
 <h3>Video Tutorials</h3>
 <ul>
-<li><a href="https://youtu.be/FZsvHrxBhkM" target="_blank" rel="noopener noreferrer">APA In-Text Citations <span class="new-tab">(opens in a new tab)</span></a></li>
-<li><a href="https://youtu.be/SOjyZku7yIQ" target="_blank" rel="noopener noreferrer">APA Referencing (Basics) <span class="new-tab">(opens in a new tab)</span></a></li>
-<li><a href="https://youtu.be/vGccgJAiROA" target="_blank" rel="noopener noreferrer">Common References Cited <span class="new-tab">(opens in a new tab)</span></a><span class="detail">Examples include websites, books, journal articles, YouTube videos, and films.</span></li>
+<li><a href="https://youtu.be/FZsvHrxBhkM" target="_blank" rel="noopener noreferrer" aria-describedby="external-link-notice">APA In-Text Citations</a></li>
+<li><a href="https://youtu.be/SOjyZku7yIQ" target="_blank" rel="noopener noreferrer" aria-describedby="external-link-notice">APA Referencing (Basics)</a></li>
+<li><a href="https://youtu.be/vGccgJAiROA" target="_blank" rel="noopener noreferrer" aria-describedby="external-link-notice">Common References Cited</a><span class="detail">Examples include websites, books, journal articles, YouTube videos, and films.</span></li>
 </ul>
-<h3>UMGC Resources</h3>
-<ul>
-<li><a href="https://libguides.umgc.edu/citing-writing" target="_blank" rel="noopener noreferrer">Citing and Writing <span class="new-tab">(opens in a new tab)</span></a></li>
-<li><a href="https://libguides.umgc.edu/apa-examples" target="_blank" rel="noopener noreferrer">APA Citing Examples <span class="new-tab">(opens in a new tab)</span></a></li>
-</ul>
+
 <h3>Online Resources</h3>
 <ul>
-<li><a href="https://owl.purdue.edu/owl/research_and_citation/apa_style/apa_formatting_and_style_guide/general_format.html" target="_blank" rel="noopener noreferrer">Purdue OWL <span class="new-tab">(opens in a new tab)</span></a><span class="detail">This resource is helpful when source elements are missing.</span></li>
-<li><a href="https://drive.google.com/file/d/13pFHSwftqC-YD-5933jk9lsElqXwwN3G/view?usp=sharing" target="_blank" rel="noopener noreferrer">APA Style at a Glance <span class="new-tab">(opens in a new tab)</span></a></li>
+<li><a href="https://owl.purdue.edu/owl/research_and_citation/apa_style/apa_formatting_and_style_guide/general_format.html" target="_blank" rel="noopener noreferrer" aria-describedby="external-link-notice">Purdue OWL</a><span class="detail">This resource is helpful when source elements are missing.</span></li>
+<li><a href="https://drive.google.com/file/d/13pFHSwftqC-YD-5933jk9lsElqXwwN3G/view?usp=sharing" target="_blank" rel="noopener noreferrer" aria-describedby="external-link-notice">APA Style at a Glance</a></li>
 </ul>
 </section>
 <!-- SECTION 2: SCHOLARLY JOURNAL ARTICLES -->
@@ -124,20 +135,47 @@ a { font-weight:550; }
 <h2 id="heading-scholarly">Scholarly Journal Articles</h2>
 <p>Psychology students are often expected to use <strong>scholarly journal articles</strong>, particularly <strong>peer-reviewed articles</strong>, when completing research-based assignments. These articles are written by experts in the field. Peer-reviewed articles undergo evaluation by other scholars before publication to help ensure the quality, accuracy, and credibility of the research.</p>
 <p>Scholarly journal articles often include sections such as an abstract, literature review, methods, results, discussion, and references. Because psychology is a research-based discipline, learning how to identify and locate scholarly sources is an important academic skill.</p>
+<h3>Identifying Scholarly Journal Articles</h3>
+<p>Understanding the characteristics of scholarly journal articles can help you select appropriate sources for your psychology assignments.</p>
+<div class="comparison">
+<section class="compare-card qualifies" aria-labelledby="qualifies-heading">
+<h4 id="qualifies-heading"><span aria-hidden="true">✓</span> What Qualifies</h4>
+<p>Scholarly journal articles are generally:</p>
+<ul><li>Published in academic journals</li><li>Written by researchers or subject matter experts</li><li>Based on research, evidence, or data</li><li>Supported by citations and references</li><li>Often peer-reviewed</li></ul>
+</section>
+<section class="compare-card not-qualifies" aria-labelledby="not-qualifies-heading">
+<h4 id="not-qualifies-heading"><span aria-hidden="true">✕</span> What Does NOT Qualify</h4>
+<p><strong>The following are not typically scholarly research journal articles:</strong></p>
+<ul><li>Blogs and news stories</li><li>General websites (e.g., Wikipedia)</li><li>Textbooks and encyclopedias</li><li>Book reviews</li><li>Government reports</li><li>Theses and dissertations</li></ul>
+</section>
+</div>
+<p class="comparison-detail">Some of these sources may be credible and scholarly, but they do not necessarily meet assignment requirements for scholarly journal articles.</p>
+<h3 id="anatomy-heading">Anatomy of a Scholarly Research Article</h3>
+<p>Although article structures may vary, empirical research articles in psychology commonly include the following sections:</p>
+<table class="anatomy" aria-labelledby="anatomy-heading">
+<thead><tr><th scope="col">Section</th><th scope="col">Purpose</th></tr></thead>
+<tbody>
+<tr><th scope="row">Abstract</th><td>Provides a brief summary of the research.</td></tr>
+<tr><th scope="row">Introduction</th><td>Introduces the research topic and explains its significance.</td></tr>
+<tr><th scope="row">Methods</th><td>Describes how the research was conducted.</td></tr>
+<tr><th scope="row">Results</th><td>Presents the research findings.</td></tr>
+<tr><th scope="row">Discussion or Conclusion</th><td>Interprets the findings and explains their implications.</td></tr>
+<tr><th scope="row">References</th><td>Identifies the sources cited in the article.</td></tr>
+</tbody></table>
+<div class="note"><h4>Explore an Example</h4><p>Review this <a href="https://leocontent.umgc.edu/content/dam/equella-content/psyc100/documents/sample-journal-article.pdf" target="_blank" rel="noopener noreferrer" aria-describedby="external-link-notice">sample scholarly journal article (PDF)</a> to familiarize yourself with the structure and features of a research article.</p></div>
 <div class="note">
 <h3>Developing Your Research Skills</h3>
-<p>Take a moment to view the video tutorials below. These resources will help you understand what counts as a scholarly source and how to locate articles that are appropriate for psychology coursework.</p>
+<p>Take a moment to view the tutorial below to learn what counts as a scholarly source for psychology coursework.</p>
 </div>
 <h3>Information and Video Tutorials</h3>
 <ul>
-<li><a href="https://leocontent.umgc.edu/content/scor/facdev/Other/titus-folder/psyc/scholarly-journal-articles.html" target="_blank" rel="noopener noreferrer">What is a Scholarly Journal Article? <span class="new-tab">(opens in a new tab)</span></a></li>
-<!-- PENDING LINK: Replace the next li with <li><a href="CORRECT_URL" target="_blank" rel="noopener noreferrer">How Do I Find a Scholarly Journal Article? <span class="new-tab">(opens in a new tab)</span></a></li> when the correct URL is available. -->
-<li>How Do I Find a Scholarly Journal Article? <span class="pending">(Link coming soon)</span></li>
+<li><a href="https://leocontent.umgc.edu/content/scor/facdev/Other/titus-folder/psyc/scholarly-journal-articles.html" target="_blank" rel="noopener noreferrer" aria-describedby="external-link-notice">What is a Scholarly Journal Article?</a></li>
+<!-- FUTURE RESOURCE: Add the finding scholarly articles tutorial here when its correct URL is available. -->
 </ul>
 <div class="note">
 <h3>Need Help Finding Scholarly Journal Articles?</h3>
 <p>If you need assistance locating scholarly journal articles or navigating library research resources, librarians are available to help. Take advantage of the <strong>24/7 Ask a Librarian</strong> chat service for research assistance and guidance in finding appropriate academic sources for your psychology assignments.</p>
-<p>To access this service, visit the <a href="https://www.pdc.edu/student-services/library/" target="_blank" rel="noopener noreferrer">Camp Library Learning Commons <span class="new-tab">(opens in a new tab)</span></a> webpage and select the Ask a Librarian chat option.</p>
+<p>To access this service, visit the <a href="https://www.pdc.edu/student-services/library/" target="_blank" rel="noopener noreferrer" aria-describedby="external-link-notice">Camp Library Learning Commons</a> webpage and select the Ask a Librarian chat option.</p>
 </div>
 </section>
 <!-- SECTION 3: ACADEMIC SUPPORT -->
@@ -147,7 +185,7 @@ a { font-weight:550; }
 <p>If you need assistance with academic writing, understanding course material, or developing effective learning strategies, Camp offers resources to support your academic journey.</p>
 <div class="note">
 <h3>Writing Support and Tutoring</h3>
-<p>Students seeking writing assistance or tutoring services are encouraged to visit the <a href="https://www.pdc.edu/student-services/academic-support/student-success-center" target="_blank" rel="noopener noreferrer">Camp Student Success Center <span class="new-tab">(opens in a new tab)</span></a> webpage to learn more about available academic support resources and how to access these services.</p>
+<p>Students seeking writing assistance or tutoring services are encouraged to visit the <a href="https://www.pdc.edu/student-services/academic-support/student-success-center" target="_blank" rel="noopener noreferrer" aria-describedby="external-link-notice">Camp Student Success Center</a> webpage to learn more about available academic support resources and how to access these services.</p>
 </div>
 </section>
 </div>
