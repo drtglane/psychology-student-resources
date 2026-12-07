@@ -42,23 +42,54 @@ table { border-collapse:collapse; width:100%; }
 th,td { border:1px solid var(--line); padding:.6rem; text-align:left; }
 @media(max-width:650px) { main { padding-top:1.25rem; } .interface { grid-template-columns:minmax(0,1fr); } .navigation { border-right:0; border-bottom:1px solid var(--line); } }
 @media(forced-colors:active) { [role="tab"][aria-selected="true"] { border:2px solid Highlight; color:HighlightText; background:Highlight; forced-color-adjust:none; } }
+
+/* REFINED DESIGN: Full-width header and aligned resource workspace. */
+body { background:#f5f7f5; line-height:1.7; }
+main { max-width:80rem; padding:2.5rem clamp(1rem,4vw,3rem); }
+.intro { max-width:none; margin:0 0 1.5rem; border:1px solid var(--line); border-radius:1rem; background:white; overflow:hidden; }
+.hero { background:var(--dark); color:white; padding:clamp(1.25rem,4vw,2.5rem); }
+.hero h1 { color:white; font-size:clamp(1.65rem,3.5vw,2.5rem); letter-spacing:-.025em; margin:0 0 .65rem; }
+.hero p { margin:0; color:#f2f8f4; }
+.guide { padding:1rem clamp(1.25rem,4vw,2.5rem); border-top:1px solid var(--line); }
+.guide .instructions { margin:0 0 .2rem; font-size:1rem; }
+.guide p:last-child { margin:0; }
+.interface { grid-template-columns:minmax(13rem,26%) minmax(0,1fr); background:white; border-radius:1rem; box-shadow:0 6px 24px rgba(35,75,59,.06); }
+.navigation { background:#edf2ee; border-radius:1rem 0 0 1rem; padding:1.15rem .85rem; }
+.nav-heading { color:var(--dark); font-size:.8rem; font-weight:750; letter-spacing:.09em; text-transform:uppercase; margin:.25rem .75rem 1rem; }
+[role="tab"] { display:flex; align-items:center; gap:.65rem; border-radius:.55rem; padding:.85rem .75rem; margin:0 0 .5rem; line-height:1.45; }
+[role="tab"] svg { width:1.2rem; height:1.2rem; flex:none; }
+[role="tab"] span { min-width:0; }
+.panels { padding:clamp(1.25rem,3.5vw,2.5rem); }
+h2 { font-size:clamp(1.45rem,2.5vw,1.85rem); letter-spacing:-.02em; padding-bottom:.85rem; border-bottom:1px solid var(--line); }
+h3 { font-size:1.15rem; }
+.note { border-radius:.65rem; padding:1.15rem 1.3rem; border:1px solid #c7ded0; border-left:4px solid var(--green); margin:1.4rem 0; }
+.note h3 { line-height:1.4; }
+a { font-weight:550; }
+@media(max-width:760px) { main { padding-top:1rem; } .interface { grid-template-columns:minmax(0,1fr); } .navigation { border-radius:1rem 1rem 0 0; border-right:0; border-bottom:1px solid var(--line); } }
+@media(forced-colors:active) { .hero { border-bottom:1px solid CanvasText; } }
+.new-tab { font-size:.85em; font-weight:400; }
 </style>
 </head>
 <body>
 <main>
 <header class="intro">
+<div class="hero">
 <h1>Psychology Student Support Resources</h1>
 <p>Welcome! This resource provides information and guidance to support your academic success as a psychology student.</p>
+</div>
+<div class="guide">
 <p class="instructions">How to Use This Resource</p>
 <p>Select a topic from the navigation menu to explore available resources, instructions, and helpful links. You can switch between topics at any time.</p>
+</div>
 </header>
 <div class="interface">
 <!-- NAVIGATION: To rename a tab, change its button text and corresponding panel heading. -->
 <div class="navigation" id="navigation" hidden>
+<p class="nav-heading" aria-hidden="true">Explore resources</p>
 <div id="tabs" role="tablist" aria-label="Resource topics" aria-orientation="vertical">
-<button type="button" role="tab" id="tab-apa" aria-controls="panel-apa" aria-selected="true" tabindex="0">APA Resources</button>
-<button type="button" role="tab" id="tab-scholarly" aria-controls="panel-scholarly" aria-selected="false" tabindex="-1">Scholarly Journal Articles</button>
-<button type="button" role="tab" id="tab-support" aria-controls="panel-support" aria-selected="false" tabindex="-1">Academic Support</button>
+<button type="button" role="tab" id="tab-apa" aria-controls="panel-apa" aria-selected="true" tabindex="0"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18H6z M9 7h6 M9 11h6 M9 15h4"/></svg><span>APA Resources</span></button>
+<button type="button" role="tab" id="tab-scholarly" aria-controls="panel-scholarly" aria-selected="false" tabindex="-1"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg><span>Scholarly Journal Articles</span></button>
+<button type="button" role="tab" id="tab-support" aria-controls="panel-support" aria-selected="false" tabindex="-1"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5z M6 11v6c4 3 8 3 12 0v-6 M22 9v7"/></svg><span>Academic Support</span></button>
 </div>
 </div>
 <div class="panels">
@@ -73,19 +104,19 @@ th,td { border:1px solid var(--line); padding:.6rem; text-align:left; }
 <p>For more information on APA formatting, explore the resources below.</p>
 <h3>Video Tutorials</h3>
 <ul>
-<li><a href="https://youtu.be/FZsvHrxBhkM">APA In-Text Citations</a></li>
-<li><a href="https://youtu.be/SOjyZku7yIQ">APA Referencing (Basics)</a></li>
-<li><a href="https://youtu.be/vGccgJAiROA">Common References Cited</a><span class="detail">Examples include websites, books, journal articles, YouTube videos, and films.</span></li>
+<li><a href="https://youtu.be/FZsvHrxBhkM" target="_blank" rel="noopener noreferrer">APA In-Text Citations <span class="new-tab">(opens in a new tab)</span></a></li>
+<li><a href="https://youtu.be/SOjyZku7yIQ" target="_blank" rel="noopener noreferrer">APA Referencing (Basics) <span class="new-tab">(opens in a new tab)</span></a></li>
+<li><a href="https://youtu.be/vGccgJAiROA" target="_blank" rel="noopener noreferrer">Common References Cited <span class="new-tab">(opens in a new tab)</span></a><span class="detail">Examples include websites, books, journal articles, YouTube videos, and films.</span></li>
 </ul>
 <h3>UMGC Resources</h3>
 <ul>
-<li><a href="https://libguides.umgc.edu/citing-writing">Citing and Writing</a></li>
-<li><a href="https://libguides.umgc.edu/apa-examples">APA Citing Examples</a></li>
+<li><a href="https://libguides.umgc.edu/citing-writing" target="_blank" rel="noopener noreferrer">Citing and Writing <span class="new-tab">(opens in a new tab)</span></a></li>
+<li><a href="https://libguides.umgc.edu/apa-examples" target="_blank" rel="noopener noreferrer">APA Citing Examples <span class="new-tab">(opens in a new tab)</span></a></li>
 </ul>
 <h3>Online Resources</h3>
 <ul>
-<li><a href="https://owl.purdue.edu/owl/research_and_citation/apa_style/apa_formatting_and_style_guide/general_format.html">Purdue OWL</a><span class="detail">This resource is helpful when source elements are missing.</span></li>
-<li><a href="https://drive.google.com/file/d/13pFHSwftqC-YD-5933jk9lsElqXwwN3G/view?usp=sharing">APA Style at a Glance</a></li>
+<li><a href="https://owl.purdue.edu/owl/research_and_citation/apa_style/apa_formatting_and_style_guide/general_format.html" target="_blank" rel="noopener noreferrer">Purdue OWL <span class="new-tab">(opens in a new tab)</span></a><span class="detail">This resource is helpful when source elements are missing.</span></li>
+<li><a href="https://drive.google.com/file/d/13pFHSwftqC-YD-5933jk9lsElqXwwN3G/view?usp=sharing" target="_blank" rel="noopener noreferrer">APA Style at a Glance <span class="new-tab">(opens in a new tab)</span></a></li>
 </ul>
 </section>
 <!-- SECTION 2: SCHOLARLY JOURNAL ARTICLES -->
@@ -99,14 +130,14 @@ th,td { border:1px solid var(--line); padding:.6rem; text-align:left; }
 </div>
 <h3>Information and Video Tutorials</h3>
 <ul>
-<li><a href="https://leocontent.umgc.edu/content/scor/facdev/Other/titus-folder/psyc/scholarly-journal-articles.html">What is a Scholarly Journal Article?</a></li>
-<!-- PENDING LINK: Replace the next li with <li><a href="CORRECT_URL">How Do I Find a Scholarly Journal Article?</a></li> when the correct URL is available. -->
+<li><a href="https://leocontent.umgc.edu/content/scor/facdev/Other/titus-folder/psyc/scholarly-journal-articles.html" target="_blank" rel="noopener noreferrer">What is a Scholarly Journal Article? <span class="new-tab">(opens in a new tab)</span></a></li>
+<!-- PENDING LINK: Replace the next li with <li><a href="CORRECT_URL" target="_blank" rel="noopener noreferrer">How Do I Find a Scholarly Journal Article? <span class="new-tab">(opens in a new tab)</span></a></li> when the correct URL is available. -->
 <li>How Do I Find a Scholarly Journal Article? <span class="pending">(Link coming soon)</span></li>
 </ul>
 <div class="note">
 <h3>Need Help Finding Scholarly Journal Articles?</h3>
 <p>If you need assistance locating scholarly journal articles or navigating library research resources, librarians are available to help. Take advantage of the <strong>24/7 Ask a Librarian</strong> chat service for research assistance and guidance in finding appropriate academic sources for your psychology assignments.</p>
-<p>To access this service, visit the <a href="https://www.pdc.edu/student-services/library/">Camp Library Learning Commons</a> webpage and select the Ask a Librarian chat option.</p>
+<p>To access this service, visit the <a href="https://www.pdc.edu/student-services/library/" target="_blank" rel="noopener noreferrer">Camp Library Learning Commons <span class="new-tab">(opens in a new tab)</span></a> webpage and select the Ask a Librarian chat option.</p>
 </div>
 </section>
 <!-- SECTION 3: ACADEMIC SUPPORT -->
@@ -116,7 +147,7 @@ th,td { border:1px solid var(--line); padding:.6rem; text-align:left; }
 <p>If you need assistance with academic writing, understanding course material, or developing effective learning strategies, Camp offers resources to support your academic journey.</p>
 <div class="note">
 <h3>Writing Support and Tutoring</h3>
-<p>Students seeking writing assistance or tutoring services are encouraged to visit the <a href="https://www.pdc.edu/student-services/academic-support/student-success-center">Camp Student Success Center</a> webpage to learn more about available academic support resources and how to access these services.</p>
+<p>Students seeking writing assistance or tutoring services are encouraged to visit the <a href="https://www.pdc.edu/student-services/academic-support/student-success-center" target="_blank" rel="noopener noreferrer">Camp Student Success Center <span class="new-tab">(opens in a new tab)</span></a> webpage to learn more about available academic support resources and how to access these services.</p>
 </div>
 </section>
 </div>
