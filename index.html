@@ -83,10 +83,22 @@ a { font-weight:550; }
 .anatomy tbody th { background:#f0f5f1; color:var(--dark); }
 @media(max-width:1000px) { .comparison { grid-template-columns:minmax(0,1fr); } }
 @media(max-width:420px) { .anatomy th,.anatomy td { padding:.4rem; } }
+
+/* SECTION 4: Visual design tool resources. */
+.tool-list { list-style:none; padding:0; margin:1.25rem 0; }
+.tool-list > li { display:grid; grid-template-columns:minmax(0,7rem) minmax(0,1fr); gap:1.25rem; align-items:center; padding:1.2rem 0; margin:0; border-top:1px solid var(--line); }
+.tool-list > li:last-child { border-bottom:1px solid var(--line); }
+.tool-list img { display:block; width:100%; height:auto; aspect-ratio:1; object-fit:contain; }
+.tool-list h3 { margin:0 0 .4rem; }
+.tool-list p { margin:0 0 .4rem; }
+.tool-list p:last-child { margin-bottom:0; }
+.tool-limit { font-size:.95rem; color:#454545; }
+@media(max-width:480px) { .tool-list > li { grid-template-columns:minmax(0,1fr); gap:.65rem; } .tool-list img { width:5rem; } }
 </style>
 </head>
 <body>
 <main>
+<span id="external-link-notice" hidden>Opens in a new browser tab.</span>
 <header class="intro">
 <div class="hero">
 <h1>Psychology Student Support Resources</h1>
@@ -104,6 +116,7 @@ a { font-weight:550; }
 <div id="tabs" role="tablist" aria-label="Resource topics" aria-orientation="vertical">
 <button type="button" role="tab" id="tab-apa" aria-controls="panel-apa" aria-selected="true" tabindex="0"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18H6z M9 7h6 M9 11h6 M9 15h4"/></svg><span>APA Resources</span></button>
 <button type="button" role="tab" id="tab-scholarly" aria-controls="panel-scholarly" aria-selected="false" tabindex="-1"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg><span>Scholarly Journal Articles</span></button>
+<button type="button" role="tab" id="tab-visual-design" aria-controls="panel-visual-design" aria-selected="false" tabindex="-1"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m3 15 5-5 4 4 3-3 6 6"/><circle cx="16" cy="8" r="1"/></svg><span>Visual Design Tools</span></button>
 <button type="button" role="tab" id="tab-support" aria-controls="panel-support" aria-selected="false" tabindex="-1"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5z M6 11v6c4 3 8 3 12 0v-6 M22 9v7"/></svg><span>Academic Support</span></button>
 </div>
 </div>
@@ -178,6 +191,26 @@ a { font-weight:550; }
 <p>To access this service, visit the <a href="https://www.pdc.edu/student-services/library/" target="_blank" rel="noopener noreferrer" aria-describedby="external-link-notice">Camp Library Learning Commons</a> webpage and select the Ask a Librarian chat option.</p>
 </div>
 </section>
+<!-- SECTION 4: VISUAL DESIGN TOOLS -->
+<section id="panel-visual-design" aria-labelledby="heading-visual-design">
+<h2 id="heading-visual-design">Visual Design Tools</h2>
+<p>The following tools can help you create educational posters, infographics, presentations, and other visual assignments. These are suggested resources, and you are welcome to use any software that meets your assignment requirements.</p>
+<p>Several of these tools offer free versions, although certain features, templates, and export options may require a paid subscription. Purchasing software is not required.</p>
+<!-- Decorative images: retain alt="" because each software name is adjacent. -->
+<ul class="tool-list" role="list">
+<li><img src="powerpoint.svg" alt="" width="120" height="120"><div><h3><a href="https://www.microsoft.com/en-us/microsoft-365/powerpoint" target="_blank" rel="noopener noreferrer" aria-describedby="external-link-notice">Microsoft PowerPoint</a></h3><p>A versatile presentation tool that can also be used to create educational posters and infographics. Customize slide dimensions, arrange text and images, incorporate charts, and export your work as a PDF.</p></div></li>
+<li><img src="google-slides.svg" alt="" width="120" height="120"><div><h3><a href="https://workspace.google.com/products/slides/" target="_blank" rel="noopener noreferrer" aria-describedby="external-link-notice">Google Slides</a></h3><p>A browser-based presentation tool that allows you to organize visual content using text, images, shapes, and charts. It is particularly useful for presentations and single-slide educational posters.</p></div></li>
+<li><img src="canva.svg" alt="" width="120" height="120"><div><h3><a href="https://www.canva.com/" target="_blank" rel="noopener noreferrer" aria-describedby="external-link-notice">Canva</a></h3><p>A visual design platform offering customizable templates for posters, infographics, and presentations. Its drag-and-drop interface is useful for students with limited graphic design experience.</p></div></li>
+<li><img src="infogram.svg" alt="" width="120" height="120"><div><h3><a href="https://infogram.com/" target="_blank" rel="noopener noreferrer" aria-describedby="external-link-notice">Infogram</a></h3><p>A visual communication tool designed for presenting information through infographics, charts, graphs, and other data visualizations.</p><p class="tool-limit">PDF export requires a paid plan.</p></div></li>
+<li><img src="easelly.svg" alt="" width="120" height="120"><div><h3><a href="https://www.easel.ly/" target="_blank" rel="noopener noreferrer" aria-describedby="external-link-notice">Easel.ly</a></h3><p>A visual design platform that provides infographic templates for organizing and communicating information in a visually engaging format.</p><p class="tool-limit">Review available plans and file export options before beginning your assignment. PDF export is listed as a Pro feature.</p></div></li>
+</ul>
+<div class="note">
+<h3>File Format and Submission Requirements</h3>
+<p>Regardless of the design tool you choose, ensure that your completed assignment can be saved or exported in one of the following accepted file formats:</p>
+<ul><li>Microsoft PowerPoint (.ppt or .pptx)</li><li>Microsoft Word (.doc or .docx)</li><li>PDF (.pdf)</li></ul>
+<p>Before beginning your assignment, verify that your chosen software supports at least one of these file formats. Submit the completed file rather than a link to your project.</p>
+</div>
+</section>
 <!-- SECTION 3: ACADEMIC SUPPORT -->
 <section id="panel-support" aria-labelledby="heading-support">
 <h2 id="heading-support">Academic Support</h2>
@@ -197,7 +230,13 @@ a { font-weight:550; }
 const tablist = document.getElementById('tabs');
 const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
 const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
-function activate(index, moveFocus = false) {
+// Direct links: #apa, #scholarly, #visual-design, #support.
+const tabKeys = tabs.map(tab => tab.id.slice(4));
+function indexFromHash() {
+  const key = location.hash.slice(1).replace(/^panel-/, '');
+  return tabKeys.indexOf(key);
+}
+function activate(index, moveFocus = false, updateHash = false) {
   tabs.forEach((tab, i) => {
     const selected = i === index;
     tab.setAttribute('aria-selected', String(selected));
@@ -205,6 +244,7 @@ function activate(index, moveFocus = false) {
     panels[i].hidden = !selected;
   });
   if (moveFocus) tabs[index].focus();
+  if (updateHash) history.replaceState(null, '', '#' + tabKeys[index]);
 }
 if (panels.every(Boolean)) {
   panels.forEach((panel, i) => {
@@ -213,7 +253,7 @@ if (panels.every(Boolean)) {
     panel.tabIndex = 0;
   });
   tabs.forEach((tab, i) => {
-    tab.addEventListener('click', () => activate(i));
+    tab.addEventListener('click', () => activate(i, false, true));
     tab.addEventListener('keydown', event => {
       let next;
       switch (event.key) {
@@ -224,10 +264,19 @@ if (panels.every(Boolean)) {
         default: return;
       }
       event.preventDefault();
-      activate(next, true);
+      activate(next, true, true);
     });
   });
-  activate(0);
+  const initial = indexFromHash();
+  activate(initial >= 0 ? initial : 0);
+  window.addEventListener('hashchange', () => {
+    const index = indexFromHash();
+    if (index >= 0 || !location.hash) {
+      const focusedInPanel = panels.some(panel => panel.contains(document.activeElement));
+      const focusedInTabs = tablist.contains(document.activeElement);
+      activate(index >= 0 ? index : 0, focusedInPanel || focusedInTabs);
+    }
+  });
   document.getElementById('navigation').hidden = false;
 }
 </script>
