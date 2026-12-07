@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Psychology Student Support Resources</title>
+<style>
+/* DESIGN: Change colors and spacing here. */
+:root { --dark:#234B3B; --green:#39815B; --light:#EAF3EE; --nav:#F3F4F3; --ink:#292D2B; --line:#CBD5CE; }
+* { box-sizing:border-box; }
+body { margin:0; background:#fff; color:var(--ink); font:1rem/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+main { max-width:76rem; margin:auto; padding:2rem clamp(1rem,4vw,3rem); }
+h1,h2,h3 { color:var(--dark); line-height:1.3; overflow-wrap:anywhere; }
+h1 { font-size:clamp(1.7rem,4vw,2.3rem); margin:0 0 1rem; }
+h2 { font-size:1.55rem; margin:0 0 1.2rem; padding-bottom:.7rem; border-bottom:2px solid var(--green); }
+h3 { font-size:1.15rem; margin:1.5rem 0 .5rem; }
+p { margin:.7rem 0 1rem; }
+a { color:var(--dark); text-decoration:underline; text-underline-offset:.17em; overflow-wrap:anywhere; }
+a:hover { text-decoration-thickness:2px; }
+:focus-visible { outline:3px solid #154F91; outline-offset:3px; }
+.intro { max-width:85ch; margin-bottom:1.5rem; }
+.instructions { font-weight:700; color:var(--dark); margin-bottom:0; }
+.interface { display:grid; grid-template-columns:minmax(13rem, 28%) minmax(0,1fr); border:1px solid var(--line); border-radius:.4rem; }
+.interface:has(.navigation[hidden]) { grid-template-columns:minmax(0,1fr); }
+.navigation { background:var(--nav); border-right:1px solid var(--line); padding:.5rem; }
+[role="tab"] { display:block; width:100%; min-height:3rem; text-align:left; font:inherit; font-weight:650; color:var(--dark); background:transparent; border:2px solid transparent; border-radius:.25rem; padding:.85rem; margin:0 0 .3rem; cursor:pointer; overflow-wrap:anywhere; }
+[role="tab"]:hover { background:#DDE9E1; }
+[role="tab"][aria-selected="true"] { color:white; background:var(--dark); border-color:var(--dark); }
+.panels { min-width:0; padding:clamp(1rem,3vw,2rem); }
+[role="tabpanel"] { min-width:0; }
+[hidden] { display:none !important; }
+.note { background:var(--light); border-left:4px solid var(--green); padding:1rem 1.2rem; margin:1.25rem 0; border-radius:.2rem; }
+.note h3 { margin:0 0 .5rem; }
+.note p:last-child { margin-bottom:0; }
+li { margin:.45rem 0; }
+ul { padding-left:1.5rem; }
+.detail { display:block; font-size:.95rem; }
+.pending { color:#535C56; font-size:.95rem; }
+img,video,iframe { max-width:100%; }
+.table-scroll { overflow-x:auto; }
+table { border-collapse:collapse; width:100%; }
+th,td { border:1px solid var(--line); padding:.6rem; text-align:left; }
+@media(max-width:650px) { main { padding-top:1.25rem; } .interface { grid-template-columns:minmax(0,1fr); } .navigation { border-right:0; border-bottom:1px solid var(--line); } }
+@media(forced-colors:active) { [role="tab"][aria-selected="true"] { border:2px solid Highlight; color:HighlightText; background:Highlight; forced-color-adjust:none; } }
+</style>
+</head>
+<body>
+<main>
+<header class="intro">
+<h1>Psychology Student Support Resources</h1>
+<p>Welcome! This resource provides information and guidance to support your academic success as a psychology student.</p>
+<p class="instructions">How to Use This Resource</p>
+<p>Select a topic from the navigation menu to explore available resources, instructions, and helpful links. You can switch between topics at any time.</p>
+</header>
+<div class="interface">
+<!-- NAVIGATION: To rename a tab, change its button text and corresponding panel heading. -->
+<div class="navigation" id="navigation" hidden>
+<div id="tabs" role="tablist" aria-label="Resource topics" aria-orientation="vertical">
+<button type="button" role="tab" id="tab-apa" aria-controls="panel-apa" aria-selected="true" tabindex="0">APA Resources</button>
+<button type="button" role="tab" id="tab-scholarly" aria-controls="panel-scholarly" aria-selected="false" tabindex="-1">Scholarly Journal Articles</button>
+<button type="button" role="tab" id="tab-support" aria-controls="panel-support" aria-selected="false" tabindex="-1">Academic Support</button>
+</div>
+</div>
+<div class="panels">
+<!-- SECTION 1: APA RESOURCES. Update a link by editing the URL inside href="...". -->
+<section id="panel-apa" aria-labelledby="heading-apa">
+<h2 id="heading-apa">APA Resources</h2>
+<p>In psychology courses, you are required to use APA formatting when completing your assignments. APA formatting should follow the guidelines outlined in the APA Manual (7th Edition).</p>
+<div class="note">
+<h3>Important Academic Reminder</h3>
+<p>Assignments that require the use of academic sources must include appropriate in-text citations and a corresponding reference list formatted according to APA 7th edition guidelines. Proper citation is an essential part of academic writing and demonstrates your commitment to academic integrity. Developing strong citation and referencing skills will support your success throughout your psychology courses and beyond.</p>
+</div>
+<p>For more information on APA formatting, explore the resources below.</p>
+<h3>Video Tutorials</h3>
+<ul>
+<li><a href="https://youtu.be/FZsvHrxBhkM">APA In-Text Citations</a></li>
+<li><a href="https://youtu.be/SOjyZku7yIQ">APA Referencing (Basics)</a></li>
+<li><a href="https://youtu.be/vGccgJAiROA">Common References Cited</a><span class="detail">Examples include websites, books, journal articles, YouTube videos, and films.</span></li>
+</ul>
+<h3>UMGC Resources</h3>
+<ul>
+<li><a href="https://libguides.umgc.edu/citing-writing">Citing and Writing</a></li>
+<li><a href="https://libguides.umgc.edu/apa-examples">APA Citing Examples</a></li>
+</ul>
+<h3>Online Resources</h3>
+<ul>
+<li><a href="https://owl.purdue.edu/owl/research_and_citation/apa_style/apa_formatting_and_style_guide/general_format.html">Purdue OWL</a><span class="detail">This resource is helpful when source elements are missing.</span></li>
+<li><a href="https://drive.google.com/file/d/13pFHSwftqC-YD-5933jk9lsElqXwwN3G/view?usp=sharing">APA Style at a Glance</a></li>
+</ul>
+</section>
+<!-- SECTION 2: SCHOLARLY JOURNAL ARTICLES -->
+<section id="panel-scholarly" aria-labelledby="heading-scholarly">
+<h2 id="heading-scholarly">Scholarly Journal Articles</h2>
+<p>Psychology students are often expected to use <strong>scholarly journal articles</strong>, particularly <strong>peer-reviewed articles</strong>, when completing research-based assignments. These articles are written by experts in the field. Peer-reviewed articles undergo evaluation by other scholars before publication to help ensure the quality, accuracy, and credibility of the research.</p>
+<p>Scholarly journal articles often include sections such as an abstract, literature review, methods, results, discussion, and references. Because psychology is a research-based discipline, learning how to identify and locate scholarly sources is an important academic skill.</p>
+<div class="note">
+<h3>Developing Your Research Skills</h3>
+<p>Take a moment to view the video tutorials below. These resources will help you understand what counts as a scholarly source and how to locate articles that are appropriate for psychology coursework.</p>
+</div>
+<h3>Information and Video Tutorials</h3>
+<ul>
+<li><a href="https://leocontent.umgc.edu/content/scor/facdev/Other/titus-folder/psyc/scholarly-journal-articles.html">What is a Scholarly Journal Article?</a></li>
+<!-- PENDING LINK: Replace the next li with <li><a href="CORRECT_URL">How Do I Find a Scholarly Journal Article?</a></li> when the correct URL is available. -->
+<li>How Do I Find a Scholarly Journal Article? <span class="pending">(Link coming soon)</span></li>
+</ul>
+<div class="note">
+<h3>Need Help Finding Scholarly Journal Articles?</h3>
+<p>If you need assistance locating scholarly journal articles or navigating library research resources, librarians are available to help. Take advantage of the <strong>24/7 Ask a Librarian</strong> chat service for research assistance and guidance in finding appropriate academic sources for your psychology assignments.</p>
+<p>To access this service, visit the <a href="https://www.pdc.edu/student-services/library/">Camp Library Learning Commons</a> webpage and select the Ask a Librarian chat option.</p>
+</div>
+</section>
+<!-- SECTION 3: ACADEMIC SUPPORT -->
+<section id="panel-support" aria-labelledby="heading-support">
+<h2 id="heading-support">Academic Support</h2>
+<p>Taking advantage of academic support services is a valuable way to strengthen your skills, build confidence, and support your success in psychology courses.</p>
+<p>If you need assistance with academic writing, understanding course material, or developing effective learning strategies, Camp offers resources to support your academic journey.</p>
+<div class="note">
+<h3>Writing Support and Tutoring</h3>
+<p>Students seeking writing assistance or tutoring services are encouraged to visit the <a href="https://www.pdc.edu/student-services/academic-support/student-success-center">Camp Student Success Center</a> webpage to learn more about available academic support resources and how to access these services.</p>
+</div>
+</section>
+</div>
+</div>
+</main>
+<script>
+// Accessible vertical tabs: arrow keys, Home, End, and native Enter/Space.
+// Without JavaScript, all content remains visible in reading order.
+const tablist = document.getElementById('tabs');
+const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
+const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
+function activate(index, moveFocus = false) {
+  tabs.forEach((tab, i) => {
+    const selected = i === index;
+    tab.setAttribute('aria-selected', String(selected));
+    tab.tabIndex = selected ? 0 : -1;
+    panels[i].hidden = !selected;
+  });
+  if (moveFocus) tabs[index].focus();
+}
+if (panels.every(Boolean)) {
+  panels.forEach((panel, i) => {
+    panel.setAttribute('role', 'tabpanel');
+    panel.setAttribute('aria-labelledby', tabs[i].id);
+    panel.tabIndex = 0;
+  });
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => activate(i));
+    tab.addEventListener('keydown', event => {
+      let next;
+      switch (event.key) {
+        case 'ArrowDown': next = (i + 1) % tabs.length; break;
+        case 'ArrowUp': next = (i - 1 + tabs.length) % tabs.length; break;
+        case 'Home': next = 0; break;
+        case 'End': next = tabs.length - 1; break;
+        default: return;
+      }
+      event.preventDefault();
+      activate(next, true);
+    });
+  });
+  activate(0);
+  document.getElementById('navigation').hidden = false;
+}
+</script>
+</body>
+</html>
